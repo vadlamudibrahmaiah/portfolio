@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brahmaiah Vadlamudi | Data Analyst</title>
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+ 
+    body{
+      background:whitesmoke;
+      color:black;
+      scroll-behavior:smooth;
+    }
+ 
+    header{
+      background:midnightblue;
+      color:white;
+      padding:15px 50px;
+      position:fixed;
+      width:100%;
+      top:0;
+      z-index:100;
+      backdrop-filter:blur(6px);
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      box-shadow:0 4px 12px rgba(0,0,0,0.2);
+    }
+ 
+    header h1{
+      font-size:24px;
+      color:deepskyblue;
+      font-weight:700;
+      letter-spacing:1px;
+    }
+ 
+    nav ul{
+      display:flex;
+      list-style:none;
+      gap:20px;
+    }
+ 
+    nav a{
+      text-decoration:none;
+      color:white;
+      font-weight:500;
+      transition:.3s;
+    }
+ 
+    nav a:hover{
+      color:deepskyblue;
+      text-shadow:0 0 10px deepskyblue;
+    }
+ 
+    section{
+      padding:100px 60px;
+      min-height:100vh;
+    }
+ 
+    .home{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      background:linear-gradient(135deg,midnightblue,slategray);
+      color:white;
+      padding-top:80px;
+      transition:all .4s ease;
+    }
+ 
+    .home-text{
+      max-width:600px;
+      animation:fadeInUp 1s ease forwards;
+    }
+ 
+    .home-text h2{
+      font-size:42px;
+      margin-bottom:15px;
+      color:deepskyblue;
+    }
+ 
+    .home-text p{
+      font-size:18px;
+      margin-bottom:25px;
+      line-height:1.6;
+    }
+ 
+    .btn{
+      background:deepskyblue;
+      color:white;
+      border:0;
+      padding:12px 25px;
+      border-radius:30px;
+      cursor:pointer;
+      font-weight:600;
+      transition:.3s;
+      box-shadow:0 0 15px rgba(30,144,255,0.4);
+    }
+ 
+    .btn:hover{
+      background:dodgerblue;
+      box-shadow:0 0 20px rgba(30,144,255,0.7);
+      transform:scale(1.05);
+    }
+ 
+    .profile{
+      width:320px;
+      border-radius:50%;
+      box-shadow:0 0 35px rgba(30,144,255,0.3);
+      transition:transform .4s;
+    }
+ 
+    .profile:hover{
+      transform:scale(1.05);
+    }
+ 
+    h2.section-title{
+      text-align:center;
+      font-size:34px;
+      margin-bottom:40px;
+      color:midnightblue;
+      position:relative;
+    }
+ 
+    h2.section-title::after{
+      content:'';
+      width:80px;
+      height:4px;
+      background:deepskyblue;
+      display:block;
+      margin:10px auto 0;
+      border-radius:4px;
+    }
+ 
+    .about p{
+      max-width:800px;
+      margin:auto;
+      font-size:17px;
+      line-height:1.8;
+      text-align:center;
+    }
+ 
+    .skills-list,.cert-list,.edu-list,.proj-grid,.socials{
+      display:flex;
+      flex-wrap:wrap;
+      gap:25px;
+      justify-content:center;
+    }
+ 
+    .skill,.cert,.edu,.proj{
+      background:white;
+      padding:25px;
+      border-radius:14px;
+      box-shadow:0 8px 18px rgba(0,0,0,0.08);
+      width:250px;
+      text-align:center;
+      transition:transform .3s, box-shadow .3s;
+    }
+ 
+    .skill:hover,.cert:hover,.edu:hover,.proj:hover{
+      transform:translateY(-6px);
+      box-shadow:0 10px 25px rgba(30,144,255,0.25);
+    }
+ 
+    .proj img{
+      width:100%;
+      border-radius:12px;
+      margin-bottom:10px;
+      box-shadow:0 5px 10px rgba(0,0,0,0.1);
+    }
+ 
+    .proj h3{
+      color:dodgerblue;
+      margin-bottom:8px;
+    }
+ 
+    .exp{
+      max-width:800px;
+      margin:auto;
+      text-align:center;
+      background:white;
+      padding:25px;
+      border-radius:14px;
+      box-shadow:0 6px 15px rgba(0,0,0,0.1);
+    }
+ 
+    .exp h3{
+      color:dodgerblue;
+      margin-bottom:10px;
+    }
+ 
+    .contact form{
+      max-width:500px;
+      margin:auto;
+      display:flex;
+      flex-direction:column;
+      gap:15px;
+    }
+ 
+    input,textarea{
+      padding:12px;
+      border-radius:8px;
+      border:1px solid lightgray;
+      font-size:15px;
+      outline:none;
+      transition:all .3s;
+    }
+ 
+    input:focus,textarea:focus{
+      border-color:deepskyblue;
+      box-shadow:0 0 8px rgba(30,144,255,0.3);
+    }
+ 
+    footer{
+      text-align:center;
+      padding:25px;
+      background:midnightblue;
+      color:white;
+      font-size:15px;
+      letter-spacing:0.5px;
+    }
+ 
+    .socials a{
+      color:deepskyblue;
+      text-decoration:none;
+      font-weight:600;
+      border:2px solid deepskyblue;
+      padding:10px 20px;
+      border-radius:50px;
+      transition:0.3s;
+    }
+ 
+    .socials a:hover{
+      background:deepskyblue;
+      color:white;
+      box-shadow:0 0 15px rgba(30,144,255,0.6);
+    }
+ 
+    @keyframes fadeInUp{
+      from{opacity:0;transform:translateY(40px);}
+      to{opacity:1;transform:translateY(0);}
+    }
+ 
+    @media(max-width:768px){
+      .home{
+        flex-direction:column;
+        text-align:center;
+        padding:120px 40px;
+      }
+      .profile{
+        margin-top:25px;
+        width:220px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Brahmaiah<span style="color:white"> Portfolio</span></h1>
+    <nav>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#certifications">Certifications</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+ 
+  <!-- HOME -->
+  <section class="home" id="home">
+    <div class="home-text">
+      <h2>Hi, I'm <span style="color:gold;">Brahmaiah Vadlamudi</span></h2>
+      <p>“Data Analyst transforming raw data into actionable business insights.”
+
+“Data Analyst skilled in data cleaning, analysis, and visualization for informed decision-making.”</p>
+      <div class="socials">
+        <a href="mailto:vadlamudibrahmaiah768@gmail.com">Email</a>
+        <a href="https://www.linkedin.com/in/brahmaiahvadlamudi/" target="_blank">LinkedIn</a>
+        <a href="https://github.com/vadlamudibrahmaiah" target="_blank">GitHub</a>
+        <a href="https://leetcode.com/u/Brahmaiah9100/" target="_blank">LeetCode</a>
+      </div>
+      <br>
+      <a href="#projects"><button class="btn">View My Work</button></a>
+    </div>
+    <img src="img.png" class="profile" alt="Brahmaiah">
+  </section>
+ 
+  <!-- ABOUT -->
+  <section id="about" class="about">
+    <h2 class="section-title">About Me</h2>
+    <p>“Data Analyst skilled in data cleaning, analysis, and visualization for informed decision-making.”</p>
+    <p>“Results-driven Data Analyst turning complex datasets into clear insights.”</p>
+
+
+<p>“Data Analyst focused on data-driven solutions and business intelligence.”</p>
+
+<p>“Analytical Data Analyst specializing in dashboards, reporting, and insights.”</p>
+  </section>
+ 
+  <!-- SKILLS -->
+  <section id="skills" class="skills">
+    <h2 class="section-title">Technical Skills</h2>
+    <div class="skills-list">
+      <div class="skill">HTML</div>
+      <div class="skill">CSS</div>
+      <div class="skill">JavaScript</div>
+      <div class="skill">Python</div>
+      <div class="skill">SQl</div>
+      <div class="skill">Power Bi</div>
+      <div class="skill">MySQL</div>
+      <div class="skill">Numpys</div>
+      <div class="skill">Pandas</div>
+    </div>
+  </section>
+ 
+  <!-- EXPERIENCE -->
+  <section id="experience" class="experience">
+    <h2 class="section-title">Professional Experience</h2>
+    <div class="exp">
+      <h3>Data Analyst Intern - Datavalley.ai</h3>
+      <p>Aug 2025 – Present | Hyderabad, India</p>
+      <ul style="text-align:left;display:inline-block;margin-top:15px;line-height:1.6;">
+        <li>“Results-driven Data Analyst turning complex datasets into clear insights.”</li>
+        <li>“Data Analyst focused on data-driven solutions and business intelligence.”</li>
+        <li>“Analytical Data Analyst specializing in dashboards, reporting, and insights.”</li>
+      </ul>
+    </div>
+  </section>
+ 
+  <!-- PROJECTS -->
+  <section id="projects" class="projects">
+    <h2 class="section-title">Projects</h2>
+    <div class="proj-grid">
+      <div class="proj">
+        <img src="https://cdn.pixabay.com/photo/2017/01/06/19/15/restaurant-1959858_1280.jpg" alt="">
+        <h3>CRM Application</h3>
+        <p>“Scalable CRM system to track leads, automate workflows, and improve customer management.”</p>
+      </div>
+      <div class="proj">
+        <img src="https://cdn.pixabay.com/photo/2016/06/24/10/47/ecommerce-1472325_1280.jpg" alt="">
+        <h3>Hospital Management System</h3>
+        <p>“Hospital management system for managing patients, doctors, appointments, and medical records.”</p>
+      </div>
+      <div class="proj">
+        <img src="https://cdn.pixabay.com/photo/2015/01/08/18/26/startup-593327_1280.jpg" alt="">
+        <h3>Hospital Managment Analytics Dashboard</h3>
+        <p>“Analytics dashboard for monitoring hospital performance, patient flow, and operational metrics.”</p>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- EDUCATION -->
+  <section id="education" class="education">
+    <h2 class="section-title">Education</h2>
+    <div class="edu-list">
+      <div class="edu">
+        <h3>B.Tech - MECHANICAL</h3>
+        <p>Newton's Engineering And Arts & Science College</p>
+        <p>CGPA: 8.0 (2020–2024)</p>
+      </div>
+      <div class="edu">
+        <h3>Intermediate</h3>
+        <p>S.G.P Junior College</p>
+        <p>CGPA: 7.3</p>
+      </div>
+      <div class="edu">
+        <h3>SSC</h3>
+        <p>R.V.V High School</p>
+        <p>CGPA: 9.3</p>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- CERTIFICATIONS -->
+  <section id="certifications" class="certifications">
+    <h2 class="section-title">Certifications</h2>
+    <div class="cert-list">
+      <div class="cert">National Level Technical Symposium ME’XCEL.</div>
+      <div class="cert">National Level Workshop on Jarvis & Robotics ME’XCEL.</div>
+      <div class="cert">National Level Workshop on Rocket Science ME’XCEL.</div>
+    </div>
+  </section>
+ 
+  <!-- CONTACT -->
+  <section id="contact" class="contact">
+    <h2 class="section-title">Contact Me</h2>
+    <div class="socials" style="margin-bottom:20px;">
+      <a href="mailto:vadlamudibrahmaiah768@gmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/brahmaiahvadlamudi/" target="_blank">LinkedIn</a>
+      <a href="https://github.com/vadlamudibrahmaiah" target="_blank">GitHub</a>
+      <a href="https://leetcode.com/u/Brahmaiah9100/" target="_blank">LeetCode</a>
+    </div>
+    <form onsubmit="sendMessage(event)">
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea placeholder="Your Message" rows="4" required></textarea>
+      <button class="btn">Send Message</button>
+    </form>
+  </section>
+ 
+  <footer>
+    © 2024 Brahmaiah Vadlamudi — Data Analyst |
+    <a href="mailto:vadlamudibrahmaiah768@gmail.com" style="color:deepskyblue;">Email Me</a>
+  </footer>
+ 
+  <script>
+    function sendMessage(e){
+      e.preventDefault();
+      alert('Thank you for reaching out! I will contact you soon.');
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>
